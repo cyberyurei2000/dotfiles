@@ -2,22 +2,29 @@
 autoload -Uz promptinit
 promptinit
 
+IS_CONSOLE=false
 case "$(tty)" in
     (/dev/tty[0-9]*|/dev/ttyv[0-9]*)
-        BATTERY_PATH="/sys/class/power_supply/BAT0/capacity"
-        if [ -f $BATTERY_PATH ]; then
-            BATTERY="[$(cat $BATTERY_PATH)%%] "
-        else
-            BATTERY=""
-        fi
-
-        CLOCK="[%*%f] "
-    ;;
-    *)
-        BATTERY=""
-        CLOCK=""
-    ;;
+        IS_CONSOLE=true
+        ;;
+    (/dev/pts/*)
+        [[ "$TERM" = "kmscon" ]] && IS_CONSOLE=true
+        ;;
 esac
+
+if [ "$IS_CONSOLE" = true ]; then
+    BATTERY_PATH="/sys/class/power_supply/BAT0/capacity"
+    if [ -f $BATTERY_PATH ]; then
+        BATTERY="[$(< $BATTERY_PATH)%%] "
+    else
+        BATTERY=""
+    fi
+
+    CLOCK="[%*%f] "
+else
+    BATTERY=""
+    CLOCK=""
+fi
 
 prompt_debian_setup() {
     PS1="$CLOCK$BATTERY%B%F{green}%n@%m%f%b:%B%F{blue}%~%f%b%# "
