@@ -106,13 +106,24 @@ setup_nvim() {
     fi
 }
 
-setup_zsh() {
-    mkdir -p "$XDG_CONFIG_HOME/zsh"
-    ZSH_CONFIG_PATH="$XDG_CONFIG_HOME/zsh"
+setup_env() {
+    mkdir -p "$XDG_CONFIG_HOME/environment.d"
+    ENV_CONFIG_PATH="$XDG_CONFIG_HOME/environment.d"
 
     if [ ! -d "${HOME}/.local/bin" ]; then
     	mkdir -p "${HOME}/.local/bin"
     fi
+
+    if [ $IS_COPY -eq 1 ]; then
+        cp -f "$DIR/config/environment.d/envvars.conf" "$ENV_CONFIG_PATH/envvars.conf"
+    else
+        ln -sf "$DIR/config/environment.d/envvars.conf" "$ENV_CONFIG_PATH/envvars.conf"
+    fi
+}
+
+setup_zsh() {
+    mkdir -p "$XDG_CONFIG_HOME/zsh"
+    ZSH_CONFIG_PATH="$XDG_CONFIG_HOME/zsh"
 
     if [ $IS_COPY -eq 1 ]; then
         cp -f "$DIR/config/zsh/zshrc" "$ZSH_CONFIG_PATH/.zshrc"
@@ -125,17 +136,6 @@ setup_zsh() {
     fi
 }
 
-setup_tmux() {
-    mkdir -p "$XDG_CONFIG_HOME/tmux"
-    TMUX_CONFIG_PATH="$XDG_CONFIG_HOME/tmux"
-
-    if [ $IS_COPY -eq 1 ]; then
-        cp -f "$DIR/config/tmux/tmux.conf" "$TMUX_CONFIG_PATH/tmux.conf"
-    else
-        ln -sf "$DIR/config/tmux/tmux.conf" "$TMUX_CONFIG_PATH/tmux.conf"
-    fi
-}
-
 setup_fastfetch() {
     mkdir -p "$XDG_CONFIG_HOME/fastfetch"
     FETCH_CONFIG_PATH="$XDG_CONFIG_HOME/fastfetch"
@@ -144,6 +144,17 @@ setup_fastfetch() {
         cp -f "$DIR/config/fastfetch/config_linux.jsonc" "$FETCH_CONFIG_PATH/config.jsonc"
     else
         ln -sf "$DIR/config/fastfetch/config_linux.jsonc" "$FETCH_CONFIG_PATH/config.jsonc"
+    fi
+}
+
+setup_tmux() {
+    mkdir -p "$XDG_CONFIG_HOME/tmux"
+    TMUX_CONFIG_PATH="$XDG_CONFIG_HOME/tmux"
+
+    if [ $IS_COPY -eq 1 ]; then
+        cp -f "$DIR/config/tmux/tmux.conf" "$TMUX_CONFIG_PATH/tmux.conf"
+    else
+        ln -sf "$DIR/config/tmux/tmux.conf" "$TMUX_CONFIG_PATH/tmux.conf"
     fi
 }
 
@@ -192,20 +203,16 @@ setup_mpv_scripts() {
     mv "/tmp/mpv-osc-clock/scripts/osc-clock.lua" "$MPV_CONFIG_PATH/scripts/"
 }
 
-if [ "$(uname -m)" = "aarch64" ]; then
-    setup_nvim
-    setup_zsh
-    setup_fastfetch
-    setup_tmux
-else
+setup_nvim
+setup_env
+setup_zsh
+setup_fastfetch
+setup_tmux
+if [ "$(uname -m)" != "aarch64" ]; then
     setup_aria2
     setup_fontconfig
     setup_git
     setup_mpv
-    setup_nvim
-    setup_zsh
-    setup_tmux
-    setup_fastfetch
     setup_kwi
     setup_ssh
     setup_winedir

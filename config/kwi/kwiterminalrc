@@ -1,8 +1,8 @@
 [Appearance]
 AutoHideTabBar=true
 BackgroundBlur=true
-BackgroundOpacity=0.7
-ColorScheme=user:cb291308-3a40-41fd-847c-237655009747.colorscheme
+BackgroundOpacity=0.64
+ColorScheme=user:89866809-1ea4-4d90-9a42-8c0c2645aceb.colorscheme
 FontFamily=JetBrains Mono NL
 FontPointSize=10.5
 TabBarPosition=Bottom
@@ -10,3 +10,5 @@ UseSystemFont=false
 
 [Behavior]
 CopyOnSelect=true
+UseCustomWindowSize=true
+WindowRows=26

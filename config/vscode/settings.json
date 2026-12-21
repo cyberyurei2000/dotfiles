@@ -2,7 +2,6 @@
     // WORKBENCH
     "workbench.colorCustomizations": {
         "[One Dark Pro]": {
-            "tab.activeBorderTop": "#3d59a1",
             "tab.activeBorder": "#282c34",
             "sideBar.border": "#181a1f",
             "editorGroup.border": "#181a1f",
@@ -34,7 +33,7 @@
     "workbench.editor.empty.hint": "hidden",
     "workbench.editor.languageDetection": false,
     "workbench.editor.tabSizing": "fixed",
-    "workbench.editor.tabSizingFixedMaxWidth": 200,
+    "workbench.editor.tabSizingFixedMaxWidth": 180,
     "workbench.layoutControl.type": "toggles",
     "workbench.list.smoothScrolling": true,
     "workbench.settings.editor": "json",
@@ -46,6 +45,7 @@
     "editor.cursorBlinking": "phase",
     "editor.cursorSmoothCaretAnimation": "on",
     //"editor.hover.enabled": false,
+    "editor.experimentalGpuAcceleration": "on",
     "editor.fontFamily": "JetBrains Mono, Cascadia Code, Noto Sans Mono, monospace",
     "editor.fontLigatures": true,
     "editor.inlayHints.enabled": "off",
@@ -136,7 +136,9 @@
     // OTHERS
     "network.meteredConnection": "off",
     // ANNOYANCES
+    "chat.agent.enabled": false,
     "chat.disableAIFeatures": true,
+    "chat.mcp.access": "none",
     "extensions.autoUpdate": "off",
     "extensions.ignoreRecommendations": true,
     "git.addAICoAuthor": "off",
@@ -199,6 +201,9 @@
     // EXTENSIONS
     "material-icon-theme.activeIconPack": "none",
     "material-icon-theme.folders.theme": "classic",
+    "material-icon-theme.files.color": "#758cc7",
+    "material-icon-theme.folders.color": "#758cc7",
+    "material-icon-theme.opacity": 0.9,
     "path-autocomplete.disableUpOneFolder": false,
     "path-autocomplete.excludedItems": {
         "**": {
