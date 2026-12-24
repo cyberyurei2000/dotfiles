@@ -76,7 +76,7 @@ setup_mpv() {
         cp -f "$DIR/config/mpv/input.conf" "$MPV_CONFIG_PATH/input.conf"
         cp - f "$DIR/config/mpv/script-opts/osc-clock.conf" "$MPV_OPTS_PATH/osc-clock.conf"
 
-        if is_fedora() then
+        if is_fedora; then
             cp -f "$DIR/config/mpv/mpv_legacy.conf" "$MPV_CONFIG_PATH/mpv.conf"
             cp -f "$DIR/config/mpv/script-opts/modernz_linux.conf" "$MPV_OPTS_PATH/modernz.conf"
         else
@@ -86,7 +86,7 @@ setup_mpv() {
         ln -sf "$DIR/config/mpv/input.conf" "$MPV_CONFIG_PATH/input.conf"
         ln -sf "$DIR/config/mpv/script-opts/osc-clock.conf" "$MPV_OPTS_PATH/osc-clock.conf"
 
-        if is_fedora() then
+        if is_fedora; then
             ln -sf "$DIR/config/mpv/mpv_legacy.conf" "$MPV_CONFIG_PATH/mpv.conf"
             ln -sf "$DIR/config/mpv/script-opts/modernz_linux.conf" "$MPV_OPTS_PATH/modernz.conf"
         else
@@ -159,11 +159,7 @@ setup_tmux() {
 }
 
 setup_kwi() {
-    if is_fedora() then
-        cp -f "$DIR/config/kwi/kwiterminalrc" "$HOME/.var/app/org.kde.kwi/config/kwiterminalrc"
-    else
-        cp -f "$DIR/config/kwi/kwiterminalrc" "$XDG_CONFIG_HOME/kwiterminalrc"
-    fi
+    cp -f "$DIR/config/kwi/kwiterminalrc" "$XDG_CONFIG_HOME/kwiterminalrc"
 }
 
 setup_ssh() {
