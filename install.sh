@@ -189,7 +189,7 @@ setup_mpv_scripts() {
     mkdir -p "$MPV_CONFIG_PATH/scripts"
     mkdir -p "$MPV_CONFIG_PATH/fonts"
 
-    if is_fedora() then
+    if is_fedora; then
         git clone "https://github.com/Samillion/ModernZ.git" "/tmp/ModernZ"
         mv "/tmp/ModernZ/modernz.lua" "$MPV_CONFIG_PATH/scripts/"
         mv "/tmp/ModernZ/modernz-icons.ttf" "$MPV_CONFIG_PATH/fonts/"
